@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, Pragya Siddhi 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose:    #f4a7b9;
+    --blush:   #fce4ec;
+    --lilac:   #d4b8e0;
+    --lavender:#ede7f6;
+    --peach:   #ffd6c0;
+    --cream:   #fff8f2;
+    --gold:    #e8c97e;
+    --text:    #6b4c5e;
+    --soft:    #c49aaf;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Cursor */
+  .cursor {
+    position: fixed;
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, var(--rose), var(--lilac));
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s ease;
+    mix-blend-mode: multiply;
+  }
+
+  /* ── Petal rain ── */
+  #petals {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: 1.2rem;
+    animation: petalFall linear infinite;
+    opacity: 0;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+    50%  { transform: translateY(50vh) rotate(180deg) translateX(20px); }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-10px); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(244,167,185,0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(212,184,224,0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(255,214,192,0.15) 0%, transparent 70%),
+      var(--cream);
+  }
+
+  /* decorative ring */
+  .hero-ring {
+    width: min(380px, 80vw);
+    height: min(380px, 80vw);
+    border-radius: 50%;
+    border: 2px dashed rgba(244,167,185,0.4);
+    position: absolute;
+    animation: spin 30s linear infinite;
+    pointer-events: none;
+  }
+  .hero-ring::before {
+    content: '🌸';
+    position: absolute; top: -14px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.4rem;
+  }
+  .hero-ring::after {
+    content: '✿';
+    position: absolute; bottom: -14px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    color: var(--lilac);
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-sub {
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--soft);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-wish {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 9vw, 7rem);
+    line-height: 1.1;
+    color: var(--rose);
+    letter-spacing: -1px;
+    animation: fadeUp 1s ease 0.2s both;
+    text-shadow: 0 4px 24px rgba(244,167,185,0.3);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 7vw, 5.5rem);
+    background: linear-gradient(135deg, var(--lilac), var(--rose), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 1s ease 0.4s both;
+    filter: drop-shadow(0 2px 12px rgba(212,184,224,0.4));
+    margin-top: 0.2rem;
+  }
+
+  .hero-emojis {
+    font-size: 2rem;
+    margin: 1.4rem 0;
+    letter-spacing: 0.3rem;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--soft);
+    max-width: 420px;
+    line-height: 1.9;
+    font-weight: 400;
+    font-style: italic;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+
+  .scroll-down {
+    margin-top: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: rgba(107,76,94,0.4);
+    text-transform: uppercase;
+    animation: bobble 2.5s ease-in-out infinite, fadeUp 1s ease 1s both;
+  }
+  @keyframes bobble {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 0.6rem;
+    color: var(--rose);
+    padding: 1rem 0;
+    opacity: 0.6;
+  }
+
+  /* ── PHOTO GALLERY ── */
+  .section {
+    position: relative; z-index: 10;
+    padding: 5rem 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .section-subtitle {
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 3rem;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .gallery .tall { grid-row: span 2; }
+
+  .photo-card {
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(212,184,224,0.18);
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease;
+    min-height: 220px;
+  }
+  .photo-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 24px 60px rgba(244,167,185,0.25);
+  }
+  .photo-card img {
+    width:100%; height:100%;
+    object-fit: cover;
+    display: block;
+    min-height: 220px;
+  }
+
+  .photo-placeholder {
+    width:100%; height:100%; min-height:220px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:0.7rem;
+    background: linear-gradient(135deg, rgba(252,228,236,0.6), rgba(237,231,246,0.6));
+    text-align: center;
+    padding: 1.5rem;
+  }
+  .ph-icon { font-size:2.8rem; opacity:0.55; }
+  .ph-label {
+    font-size:0.75rem;
+    letter-spacing:2px;
+    text-transform: uppercase;
+    color: var(--soft);
+    font-weight:700;
+  }
+  .upload-btn {
+    cursor:pointer;
+    background: white;
+    border: 1.5px solid rgba(244,167,185,0.5);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size:0.75rem;
+    color: var(--rose);
+    font-weight:700;
+    letter-spacing:1px;
+    transition: background 0.2s, box-shadow 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .upload-btn:hover {
+    background: var(--blush);
+    box-shadow: 0 4px 12px rgba(244,167,185,0.3);
+  }
+  .photo-placeholder input[type="file"] { display:none; }
+
+  /* overlay on hover */
+  .photo-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(244,167,185,0.55) 0%, transparent 50%);
+    opacity:0;
+    transition: opacity 0.3s;
+    display:flex; align-items:flex-end; padding:1rem 1.2rem;
+    font-size:1.5rem;
+  }
+  .photo-card:hover .photo-overlay { opacity:1; }
+
+  /* ── MESSAGES ── */
+  .messages-bg {
+    background:
+      radial-gradient(ellipse at 0% 50%, rgba(212,184,224,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 100% 50%, rgba(255,214,192,0.15) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.4rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .msg-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    box-shadow: 0 4px 24px rgba(212,184,224,0.15);
+    border: 1px solid rgba(244,167,185,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .msg-card::before {
+    content: '';
+    position: absolute;
+    top:0; left:0; right:0;
+    height: 3px;
+    border-radius: 24px 24px 0 0;
+  }
+  .msg-card:nth-child(1)::before { background: linear-gradient(90deg, var(--rose), var(--lilac)); }
+  .msg-card:nth-child(2)::before { background: linear-gradient(90deg, var(--peach), var(--gold)); }
+  .msg-card:nth-child(3)::before { background: linear-gradient(90deg, var(--lilac), var(--rose)); }
+  .msg-card:nth-child(4)::before { background: linear-gradient(90deg, var(--gold), var(--peach)); }
+  .msg-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(244,167,185,0.2);
+  }
+
+  .msg-emoji { font-size:2rem; margin-bottom:0.8rem; display:block; }
+  .msg-title {
+    font-family: 'Playfair Display', serif;
+    font-size:1.1rem;
+    color: var(--text);
+    margin-bottom:0.5rem;
+  }
+  .msg-body {
+    font-size:0.92rem;
+    line-height:1.85;
+    color: #9e7a8a;
+    font-weight:400;
+  }
+  .msg-body strong { color: var(--rose); font-weight:700; }
+
+  /* ── BIG WISH ── */
+  .wish-section {
+    padding: 6rem 1.5rem;
+    text-align: center;
+    position: relative; z-index:10;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(244,167,185,0.2) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .wish-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 36px;
+    padding: 3.5rem 2.5rem;
+    box-shadow: 0 20px 80px rgba(244,167,185,0.15);
+    border: 1px solid rgba(244,167,185,0.2);
+    position: relative;
+  }
+
+  .wish-box .corner {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.5;
+  }
+  .corner.tl { top:1rem; left:1rem; }
+  .corner.tr { top:1rem; right:1rem; }
+  .corner.bl { bottom:1rem; left:1rem; }
+  .corner.br { bottom:1rem; right:1rem; }
+
+  .wish-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    line-height: 2;
+    color: var(--text);
+  }
+  .wish-quote em { color: var(--rose); font-style: italic; }
+  .wish-quote strong { color: var(--lilac); }
+
+  .wish-sign {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index:10;
+    text-align: center;
+    padding: 3rem 1rem;
+    border-top: 1px solid rgba(244,167,185,0.2);
+  }
+  .footer-flowers { font-size:1.5rem; letter-spacing:0.5rem; margin-bottom:0.5rem; animation: bobble 3s ease-in-out infinite; }
+  footer p { font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:var(--soft); }
+
+  /* Responsive */
+  @media (max-width:580px) {
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery .tall { grid-row: span 1; }
+    .wish-box { padding: 2.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div id="petals"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-sub">🌸 A day as beautiful as you 🌸</div>
+  <div class="hero-wish">Happy Birthday,</div>
+  <div class="hero-name">Pragya Siddhi</div>
+  <div class="hero-emojis">🌸 🌷 ✨ 🍃 🌼 💐 🌙</div>
+  <p class="hero-tagline">
+    Today, the flowers bloom a little brighter,<br/>
+    the sky is softer — all because it's <em>your</em> day. 🌿
+  </p>
+  <div class="scroll-down">↓ &nbsp; scroll &nbsp; ↓</div>
+</section>
+
+<div class="divider">✿ &nbsp; ✿ &nbsp; ✿</div>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section class="section">
+  <div class="section-title">Moments with You 🌷</div>
+  <div class="section-subtitle">click a card to add your favourite photo of her</div>
+
+  <div class="gallery">
+
+    <div class="photo-card tall" id="card-1">
+      <div class="photo-placeholder" id="ph-1">
+        <span class="ph-icon">🌸</span>
+        <span class="ph-label">Pragya's Photo</span>
+        <label class="upload-btn" for="img1">+ Add Photo</label>
+        <input type="file" id="img1" accept="image/*" onchange="loadImg(this,'card-1','ph-1')"/>
+      </div>
+      <div class="photo-overlay">🌸</div>
+    </div>
+
+    <div class="photo-card" id="card-2">
+      <div class="photo-placeholder" id="ph-2">
+        <span class="ph-icon">🌼</span>
+        <span class="ph-label">Pragya's Photo</span>
+        <label class="upload-btn" for="img2">+ Add Photo</label>
+        <input type="file" id="img2" accept="image/*" onchange="loadImg(this,'card-2','ph-2')"/>
+      </div>
+      <div class="photo-overlay">🌷</div>
+    </div>
+
+    <div class="photo-card" id="card-3">
+      <div class="photo-placeholder" id="ph-3">
+        <span class="ph-icon">💐</span>
+        <span class="ph-label">Pragya's Photo</span>
+        <label class="upload-btn" for="img3">+ Add Photo</label>
+        <input type="file" id="img3" accept="image/*" onchange="loadImg(this,'card-3','ph-3')"/>
+      </div>
+      <div class="photo-overlay">✨</div>
+    </div>
+
+    <div class="photo-card tall" id="card-4">
+      <div class="photo-placeholder" id="ph-4">
+        <span class="ph-icon">🌿</span>
+        <span class="ph-label">Pragya's Photo</span>
+        <label class="upload-btn" for="img4">+ Add Photo</label>
+        <input type="file" id="img4" accept="image/*" onchange="loadImg(this,'card-4','ph-4')"/>
+      </div>
+      <div class="photo-overlay">🌙</div>
+    </div>
+
+    <div class="photo-card" id="card-5">
+      <div class="photo-placeholder" id="ph-5">
+        <span class="ph-icon">🌺</span>
+        <span class="ph-label">Pragya's Photo</span>
+        <label class="upload-btn" for="img5">+ Add Photo</label>
+        <input type="file" id="img5" accept="image/*" onchange="loadImg(this,'card-5','ph-5')"/>
+      </div>
+      <div class="photo-overlay">💫</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✿ &nbsp; ✿ &nbsp; ✿</div>
+
+<!-- ═══════════ MESSAGES ═══════════ -->
+<section class="section messages-bg">
+  <div class="section-title">Things I love about you 💌</div>
+  <div class="section-subtitle">just a few of the million reasons you're wonderful</div>
+
+  <div class="messages-grid">
+
+    <div class="msg-card">
+      <span class="msg-emoji">🌸</span>
+      <div class="msg-title">Your Warmth</div>
+      <p class="msg-body">
+        There's this energy you carry that just makes people feel <strong>safe and seen</strong>.
+        You don't even try — it's just who you are. A room with Pragya in it is a warmer room. 🌿
+      </p>
+    </div>
+
+    <div class="msg-card">
+      <span class="msg-emoji">✨</span>
+      <div class="msg-title">Your Mind</div>
+      <p class="msg-body">
+        The way you think, the way you see the world — it's unlike anyone else.
+        You're <strong>genuinely brilliant</strong>, and I hope you know how rare that is. 🌙
+      </p>
+    </div>
+
+    <div class="msg-card">
+      <span class="msg-emoji">🌷</span>
+      <div class="msg-title">Your Laugh</div>
+      <p class="msg-body">
+        Your laugh is literally <strong>contagious in the best way</strong>.
+        Once you start, nobody can keep a straight face. It's honestly one of the best sounds. 😄🌸
+      </p>
+    </div>
+
+    <div class="msg-card">
+      <span class="msg-emoji">💐</span>
+      <div class="msg-title">Your Strength</div>
+      <p class="msg-body">
+        You've faced hard days and still shown up so beautifully.
+        That kind of <strong>quiet resilience</strong> is something I'll always admire about you. 🌿✨
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✿ &nbsp; ✿ &nbsp; ✿</div>
+
+<!-- ═══════════ BIG WISH ═══════════ -->
+<div class="wish-section">
+  <div class="section-title">My Wish For You 🕯️</div>
+  <div class="section-subtitle">from my heart to yours, Pragya</div>
+
+  <div class="wish-box">
+    <span class="corner tl">🌸</span>
+    <span class="corner tr">🌷</span>
+    <span class="corner bl">🌼</span>
+    <span class="corner br">💐</span>
+
+    <p class="wish-quote">
+      May this year bring you <em>mornings that feel like poetry</em> 🌅,
+      friendships that feel like home 🏡,
+      and moments that make your heart so full
+      you don't even know what to do with it. 🥹
+      <br/><br/>
+      May every door you knock on <strong>swing wide open</strong> 🚪✨,
+      may every dream you carry <em>quietly</em> inside
+      finally find its wings 🦋.
+      <br/><br/>
+      And on the days that feel heavy —
+      may you remember <strong>how deeply you are loved</strong>,
+      <em>especially today</em>, on your birthday. 🌸
+      <br/><br/>
+      Happy Birthday, <strong>Pragya Siddhi</strong>. 🎂🌷
+      You deserve the absolute world. 🌍💫
+    </p>
+    <div class="wish-sign">— with all the love in the world 🌸</div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-flowers">🌸 🌷 🌼 🌺 💐</div>
+  <p>Made with love for Pragya Siddhi &nbsp;•&nbsp; <span id="yr"></span></p>
+</footer>
+
+<script>
+// Year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Custom cursor
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+});
+
+// Petal rain
+const petalEmojis = ['🌸','🌷','🌼','✿','🍃','🌺','💮','🏵️'];
+const petalContainer = document.getElementById('petals');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('span');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (7 + Math.random() * 10) + 's';
+  p.style.animationDelay    = (Math.random() * 14) + 's';
+  p.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+  petalContainer.appendChild(p);
+}
+
+// Photo upload
+function loadImg(input, cardId, phId) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const card = document.getElementById(cardId);
+    const ph   = document.getElementById(phId);
+    let img = card.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      card.insertBefore(img, ph);
+    }
+    img.src = e.target.result;
+    ph.style.display = 'none';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// Click bloom burst
+const bloomEmojis = ['🌸','🌷','✨','💐','🌼','🌺','💫','🍃'];
+document.addEventListener('click', e => {
+  for (let i = 0; i < 7; i++) {
+    const b = document.createElement('span');
+    b.textContent = bloomEmojis[Math.floor(Math.random() * bloomEmojis.length)];
+    const angle = (i / 7) * 360;
+    const dist  = 50 + Math.random() * 35;
+    b.style.cssText = `
+      position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+      font-size:1.3rem; pointer-events:none; z-index:9998;
+      --dx:${Math.cos(angle * Math.PI / 180) * dist}px;
+      --dy:${Math.sin(angle * Math.PI / 180) * dist}px;
+      animation: bloomBurst 0.7s ease forwards;
+    `;
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 750);
+  }
+});
+const s = document.createElement('style');
+s.textContent = `
+  @keyframes bloomBurst {
+    0%   { opacity:1; transform:translate(0,0) scale(1); }
+    100% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(0.2); }
+  }
+`;
+document.head.appendChild(s);
+
+// Scroll fade-in for cards
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.style.opacity = '1';
+      en.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.msg-card, .photo-card, .wish-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(28px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
